@@ -1,0 +1,6 @@
+{
+  "name": "CRAMS — Room Availability & Monitoring System",
+  "description": "Cloud-based timetable lookup and room availability monitoring system for university campuses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
