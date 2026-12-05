@@ -1,20 +1,57 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# CRAMS
 
-# Run and deploy your AI Studio app
+CRAMS (Classroom Room Availability and Management System) helps students find available classrooms and labs across campus.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/5342f6e0-91d3-44eb-ac78-83b9b0bfea18
+### Prerequisites
 
-## Run Locally
+- Node.js 20 or later and npm
+- MongoDB running locally, or a MongoDB Atlas connection string
 
-**Prerequisites:**  Node.js
+### Setup
 
+1. Clone the repository and install dependencies:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```sh
+   git clone https://github.com/pujithasree10-spec/crams-room-availability-monitoring-system.git
+   cd crams-room-availability-monitoring-system
+   npm install
+   ```
+
+2. Create a `.env` file in the project root and set your MongoDB connection string:
+
+   ```env
+   MONGODB_URI=mongodb://127.0.0.1:27017/crams
+   ```
+
+   If you use MongoDB Atlas, replace the local URI with your Atlas connection string. Keep `.env` private; do not commit credentials.
+
+3. Populate the database with the included sample classrooms and timetable:
+
+   ```sh
+   npx tsx server/seedClassrooms.js
+   npx tsx server/seedTimetable.js
+   ```
+
+4. Start the backend in one terminal:
+
+   ```sh
+   node server/server.js
+   ```
+
+5. In a second terminal, start the frontend:
+
+   ```sh
+   npm run dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+The frontend uses the local backend at `http://localhost:5000`. Keep the backend running while using room availability search.
+
+## Build
+
+```sh
+npm run build
+```
