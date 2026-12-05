@@ -9,6 +9,8 @@ CRAMS (Classroom Room Availability and Management System) helps students find av
 - Node.js 20 or later and npm
 - MongoDB running locally, or a MongoDB Atlas connection string
 
+On Windows PowerShell, if `npm` or `npx` is blocked by the script execution policy, use `npm.cmd` or `npx.cmd` instead (for example, `npm.cmd install` and `npx.cmd tsx server/seedClassrooms.js`).
+
 ### Setup
 
 1. Clone the repository and install dependencies:
@@ -49,6 +51,11 @@ CRAMS (Classroom Room Availability and Management System) helps students find av
 6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 The frontend uses the local backend at `http://localhost:5000`. Keep the backend running while using room availability search.
+
+## Troubleshooting
+
+- If PowerShell blocks `npm` or `npx`, use the `.cmd` variants as described above; there is no need to change the execution policy.
+- If the backend reports `querySrv ENOTFOUND`, the MongoDB Atlas hostname in `MONGODB_URI` cannot be resolved. Confirm the cluster still exists and copy its current connection string from Atlas. For local MongoDB, start the MongoDB service and use the local URI shown above.
 
 ## Build
 
